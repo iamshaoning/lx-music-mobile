@@ -19,31 +19,29 @@ const styles = createStyle({
     elevation: 6,
     flexGrow: 0,
     flexShrink: 1,
+    overflow: 'hidden',
   },
   header: {
     flex: 0,
     flexDirection: 'row',
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
+    alignItems: 'center',
+    height: 44,
   },
   title: {
-    paddingLeft: 10,
-    paddingRight: 25,
-    paddingTop: 10,
-    paddingBottom: 10,
-    // lineHeight: 20,
+    flex: 1,
+    paddingLeft: 16,
+    paddingRight: 44,
+    fontWeight: '600',
   },
   closeBtn: {
     position: 'absolute',
     right: 0,
-    // borderTopRightRadius: 8,
     flexGrow: 0,
     flexShrink: 0,
-    height: 30,
-    width: 30,
+    height: 44,
+    width: 44,
     justifyContent: 'center',
     alignItems: 'center',
-    // backgroundColor: '#eee',
   },
 })
 
@@ -84,7 +82,7 @@ export default forwardRef<PopupType, PopupProps>(({
 
   const closeBtnComponent = useMemo(() => closeBtn
     ? <TouchableOpacity style={styles.closeBtn} onPress={() => modalRef.current?.setVisible(false)}>
-        <Icon name="close" style={{ color: theme['c-font-label'] }} size={12} />
+        <Icon name="close" style={{ color: theme['c-font-label'] }} size={14} />
       </TouchableOpacity>
     : null, [closeBtn, theme])
 
@@ -161,8 +159,8 @@ export default forwardRef<PopupType, PopupProps>(({
             maxHeight: '78%',
             minHeight: '20%',
             // backgroundColor: 'white',
-            borderTopLeftRadius: 8,
-            borderTopRightRadius: 8,
+            borderTopLeftRadius: 14,
+            borderTopRightRadius: 14,
           },
         ] as const
     }
@@ -171,11 +169,15 @@ export default forwardRef<PopupType, PopupProps>(({
   return (
     <Modal onHide={onHide} keyHide={keyHide} bgHide={bgHide} bgColor="rgba(50,50,50,.2)" ref={modalRef}>
       <View style={{ ...styles.centeredView, ...centeredViewStyle, paddingBottom: keyboardShown ? keyboardHeight : 0 }}>
-        <View style={{ ...styles.modalView, ...modalViewStyle, backgroundColor: theme['c-content-background'] }} onStartShouldSetResponder={() => true}>
-          <View style={styles.header}>
-            <Text size={13} style={styles.title} numberOfLines={1}>{title}</Text>
-            {closeBtnComponent}
-          </View>
+        <View style={{ ...styles.modalView, ...modalViewStyle, backgroundColor: theme['c-surface-elevated'] }} onStartShouldSetResponder={() => true}>
+          {
+            title
+              ? <View style={styles.header}>
+                  <Text size={15} style={styles.title} numberOfLines={1}>{title}</Text>
+                  {closeBtnComponent}
+                </View>
+              : null
+          }
           {children}
         </View>
       </View>

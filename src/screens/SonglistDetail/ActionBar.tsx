@@ -34,14 +34,14 @@ export default memo(() => {
 
   return (
     <View style={styles.container}>
-      <Button onPress={handleCollection} style={styles.controlBtn}>
-        <Text style={{ ...styles.controlBtnText, color: theme['c-button-font'] }}>{t('collect_songlist')}</Text>
+      <Button onPress={handleCollection} style={{ ...styles.controlBtn, backgroundColor: theme['c-surface-subtle'] }}>
+        <Text style={styles.controlBtnText} color={theme['c-font']}>{t('collect_songlist')}</Text>
       </Button>
-      <Button onPress={handlePlayAll} style={styles.controlBtn}>
-        <Text style={{ ...styles.controlBtnText, color: theme['c-button-font'] }}>{t('play_all')}</Text>
+      <Button onPress={handlePlayAll} style={{ ...styles.controlBtn, backgroundColor: theme['c-accent'] }}>
+        <Text style={styles.controlBtnText} color="#fff">{t('play_all')}</Text>
       </Button>
-      <Button onPress={back} style={styles.controlBtn}>
-        <Text style={{ ...styles.controlBtnText, color: theme['c-button-font'] }}>{t('back')}</Text>
+      <Button onPress={back} style={styles.backBtn}>
+        <Text style={styles.controlBtnText} color={theme['c-text-secondary']}>{t('back')}</Text>
       </Button>
     </View>
   )
@@ -50,22 +50,35 @@ export default memo(() => {
 const styles = createStyle({
   container: {
     flexDirection: 'row',
+    alignItems: 'center',
     width: '100%',
     flexGrow: 0,
     flexShrink: 0,
+    paddingLeft: 12,
+    paddingRight: 8,
+    paddingBottom: 12,
+    gap: 8,
   },
   controlBtn: {
     flexGrow: 1,
     flexShrink: 1,
-    width: '33%',
-    paddingTop: 12,
-    paddingBottom: 12,
+    paddingTop: 9,
+    paddingBottom: 9,
+    paddingLeft: 12,
+    paddingRight: 12,
+    borderRadius: 20,
+  },
+  backBtn: {
+    flexGrow: 0,
+    flexShrink: 0,
+    paddingTop: 9,
+    paddingBottom: 9,
     paddingLeft: 10,
     paddingRight: 10,
   },
   controlBtnText: {
     fontSize: 13,
+    fontWeight: '500',
     textAlign: 'center',
   },
 })
-

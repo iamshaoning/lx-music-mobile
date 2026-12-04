@@ -15,7 +15,7 @@ export default memo(() => {
 
   return (
     <>
-      <SubTitle title={t('setting_backup_part')}>
+      <SubTitle title={t('setting_backup_part')} divider={false}>
         <View style={styles.list}>
           <Button onPress={() => listImportExportRef.current?.import()}>{t('setting_backup_part_import_list')}</Button>
           <Button onPress={() => listImportExportRef.current?.export()}>{t('setting_backup_part_export_list')}</Button>

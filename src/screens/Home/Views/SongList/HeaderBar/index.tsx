@@ -1,5 +1,7 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
+import { Icon } from '@/components/common/Icon'
+import { useTheme } from '@/store/theme/hook'
 
 // import { useGetter, useDispatch } from '@/store'
 import SortTab, { type SortTabProps, type SortTabType } from './SortTab'
@@ -20,6 +22,7 @@ import OpenList, { type OpenListType } from './OpenList'
 export interface HeaderBarProps {
   onSortChange: SortTabProps['onSortChange']
   onTagChange: TagProps['onTagChange']
+  onShowTagList: TagProps['onShowList']
   onSourceChange: SourceSelectorProps['onSourceChange']
 }
 
@@ -28,12 +31,12 @@ export interface HeaderBarType {
 }
 
 
-export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSortChange, onTagChange, onSourceChange }, ref) => {
+export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSortChange, onTagChange, onShowTagList, onSourceChange }, ref) => {
   const sortTabRef = useRef<SortTabType>(null)
   const tagRef = useRef<TagType>(null)
   const openListRef = useRef<OpenListType>(null)
   const sourceSelectorRef = useRef<SourceSelectorType>(null)
-  // const theme = useTheme()
+  const theme = useTheme()
 
   useImperativeHandle(ref, () => ({
     setSource(source, sortId, tagName, tagId) {
@@ -47,10 +50,13 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSortChange, onTagC
 
   return (
     <View style={styles.searchBar}>
-      <SortTab ref={sortTabRef} onSortChange={onSortChange} />
-      <Tag ref={tagRef} onTagChange={onTagChange} />
-      <OpenList ref={openListRef} />
+      <TouchableOpacity style={styles.backBtn} onPress={() => { global.app_event.exploreReset() }} hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}>
+        <Icon name="chevron-left" size={22} color={theme['c-font']} />
+      </TouchableOpacity>
       <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} />
+      <SortTab ref={sortTabRef} onSortChange={onSortChange} />
+      <Tag ref={tagRef} onTagChange={onTagChange} onShowList={onShowTagList} />
+      <OpenList ref={openListRef} />
     </View>
   )
 })
@@ -58,12 +64,21 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSortChange, onTagC
 const styles = createStyle({
   searchBar: {
     flexDirection: 'row',
-    height: 38,
+    height: 52,
+    alignItems: 'center',
+    paddingLeft: 4,
     zIndex: 2,
     // paddingRight: 10,
     // borderBottomWidth: BorderWidths.normal,
   },
   selector: {
     width: 86,
+  },
+  backBtn: {
+    height: '100%',
+    paddingLeft: 10,
+    paddingRight: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 })

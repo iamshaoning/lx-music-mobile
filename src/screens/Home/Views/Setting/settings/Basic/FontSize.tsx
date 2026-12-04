@@ -71,7 +71,7 @@ export default memo(() => {
   }, [t])
 
   return (
-    <SubTitle title={t('setting_basic_font_size')}>
+    <SubTitle title={t('setting_basic_font_size')} divider={false}>
       <View style={styles.preview}>
         <SizeText />
       </View>

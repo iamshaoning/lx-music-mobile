@@ -4,14 +4,12 @@ import { createStyle } from '@/utils/tools'
 import Text from '@/components/common/Text'
 
 
-export default () => {
+export default ({ size = 13 }: { size?: number }) => {
   // const { text } = useLrcPlay()
   const statusText = useStatusText()
   // console.log('render status')
 
-  // const status = playerStatus.isPlay ? text : playerStatus.statusText
-
-  return <Text style={styles.text} numberOfLines={1} size={13}>{statusText}</Text>
+  return <Text style={styles.text} numberOfLines={1} size={size}>{statusText}</Text>
 }
 
 const styles = createStyle({

@@ -1,8 +1,7 @@
-import { hideDesktopLyric } from './desktopLyric'
-import { exitApp as utilExitApp } from '@/utils/nativeModules/utils'
-import { destroy as destroyPlayer } from '@/plugins/player/utils'
 import { initSetting as initAppSetting } from '@/config/setting'
 import { setLanguage as applyLanguage } from '@/lang/i18n'
+import { exitApp as utilExitApp } from '@/utils/nativeModules/utils'
+import { destroy as destroyPlayer } from '@/plugins/player/utils'
 
 import settingActions from '@/store/setting/action'
 import settingState from '@/store/setting/state'
@@ -13,8 +12,6 @@ import { storageDataPrefix } from '@/config/constant'
 import { saveData } from '@/plugins/storage'
 import { throttle } from '@/utils/common'
 import { getSelectedManagedFolder, saveFontSize, saveViewPrevState, setSelectedManagedFolder } from '@/utils/data'
-import { showPactModal as handleShowPactModal } from '@/navigation'
-import { hideDesktopLyricView } from '@/utils/nativeModules/lyricDesktop'
 import { getPersistedUriList, selectManagedFolder } from '@/utils/fs'
 
 
@@ -41,7 +38,6 @@ export const updateSetting = (setting: Partial<LX.AppSetting>) => {
 }
 
 export const setLanguage = (locale: Parameters<typeof applyLanguage>[0]) => {
-  updateSetting({ 'common.langId': locale })
   global.state_event.languageChanged(locale)
   requestAnimationFrame(() => {
     applyLanguage(locale)
@@ -55,9 +51,7 @@ export const exitApp = (reason: string) => {
   if (isDestroying) return
   isDestroying = true
   void Promise.all([
-    hideDesktopLyric(),
     destroyPlayer(),
-    hideDesktopLyricView(),
   ]).finally(() => {
     isDestroying = false
     utilExitApp()
@@ -87,10 +81,6 @@ export const setNavActiveId = (id: Parameters<typeof commonActions.setNavActiveI
     commonActions.setLastNavActiveId(id)
     saveViewPrevState({ id })
   }
-}
-
-export const showPactModal = () => {
-  handleShowPactModal()
 }
 
 export const checkStoragePermissions = async() => {

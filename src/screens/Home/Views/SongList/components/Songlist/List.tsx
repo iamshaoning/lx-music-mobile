@@ -10,6 +10,7 @@ import { useI18n } from '@/lang'
 import { scaleSizeW } from '@/utils/pixelRatio'
 import { createStyle } from '@/utils/tools'
 import Text from '@/components/common/Text'
+import { LIST_BOTTOM_INSET } from '@/config/constant'
 
 type FlatListType = FlatListProps<ListInfoItem>
 
@@ -153,6 +154,7 @@ export default forwardRef<ListType, ListProps>(({ onRefresh, onLoadMore, onOpenD
                 key={String(rowInfo.num)}
                 ref={flatListRef}
                 style={styles.list}
+                contentContainerStyle={{ paddingBottom: LIST_BOTTOM_INSET }}
                 columnWrapperStyle={{ justifyContent: 'space-evenly' }}
                 numColumns={rowInfo.num}
                 data={list}

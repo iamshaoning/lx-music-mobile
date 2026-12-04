@@ -8,12 +8,14 @@ import SonglistList from './SonglistList'
 
 interface ListProps {
   onSearch: (keyword: string) => void
+  onOpenSonglist: () => void
+  onOpenLeaderboard: () => void
 }
 export interface ListType {
   loadList: (text: string, source: MusicSource | SongListSource, type: SearchState['searchType']) => void
 }
 
-export default forwardRef<ListType, ListProps>(({ onSearch }, ref) => {
+export default forwardRef<ListType, ListProps>(({ onSearch, onOpenSonglist, onOpenLeaderboard }, ref) => {
   const [listType, setListType] = useState<SearchState['searchType']>('music')
   const [showBlankView, setShowListView] = useState(true)
   const listRef = useRef<MusicListType>(null)
@@ -39,7 +41,7 @@ export default forwardRef<ListType, ListProps>(({ onSearch }, ref) => {
 
   return (
     showBlankView
-      ? <BlankView ref={blankViewRef} onSearch={onSearch} />
+      ? <BlankView ref={blankViewRef} onSearch={onSearch} onOpenSonglist={onOpenSonglist} onOpenLeaderboard={onOpenLeaderboard} />
       : listType == 'songlist'
         ? <SonglistList ref={listRef} />
         : <MusicList ref={listRef} />

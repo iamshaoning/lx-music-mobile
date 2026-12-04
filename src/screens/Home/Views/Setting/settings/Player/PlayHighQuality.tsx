@@ -1,27 +1,42 @@
 import { memo, useMemo } from 'react'
 
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, TouchableOpacity, View } from 'react-native'
 
 import SubTitle from '../../components/SubTitle'
-import CheckBox from '@/components/common/CheckBox'
 import { useSettingValue } from '@/store/setting/hook'
 import { updateSetting } from '@/core/common'
 import { useI18n } from '@/lang'
+import { useTheme } from '@/store/theme/hook'
+import Text from '@/components/common/Text'
 import { TRY_QUALITYS_LIST } from '@/core/music/utils'
+
+const QUALITY_LABELS: Partial<Record<LX.Quality, string>> = {
+  '128k': '128K',
+  '320k': '320K',
+  flac: 'FLAC',
+  flac24bit: '24BIT',
+  '192k': '192K',
+  ape: 'APE',
+  wav: 'WAV',
+}
 
 const useActive = (id: LX.Quality) => {
   const q = useSettingValue('player.playQuality')
-  const isActive = useMemo(() => q == id, [q, id])
-  return isActive
+  return useMemo(() => q == id, [q, id])
 }
 
-const Item = ({ id, name }: {
-  id: LX.Quality
-  name: string
-}) => {
+const Item = ({ id }: { id: LX.Quality }) => {
   const isActive = useActive(id)
-  // const [toggleCheckBox, setToggleCheckBox] = useState(false)
-  return <CheckBox marginRight={8} check={isActive} label={name} onChange={() => { updateSetting({ 'player.playQuality': id }) }} need />
+  const theme = useTheme()
+  return (
+    <TouchableOpacity
+      style={{ ...styles.item, backgroundColor: isActive ? theme['c-accent'] : theme['c-button-background'] }}
+      activeOpacity={0.7}
+      onPress={() => { updateSetting({ 'player.playQuality': id }) }}
+    >
+      <Text size={12} numberOfLines={1} color={isActive ? '#fff' : theme['c-button-font']}>{QUALITY_LABELS[id] ?? id.toUpperCase()}</Text>
+    </TouchableOpacity>
+  )
 }
 
 export default memo(() => {
@@ -31,10 +46,10 @@ export default memo(() => {
   }, [])
 
   return (
-    <SubTitle title={t('setting_play_play_quality')}>
+    <SubTitle title={t('setting_play_play_quality')} divider>
       <View style={styles.list}>
         {
-          playQualityList.map((q) => <Item name={q} id={q} key={q} />)
+          playQualityList.map((q) => <Item id={q} key={q} />)
         }
       </View>
     </SubTitle>
@@ -46,27 +61,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
+  item: {
+    // 使用内容自适应宽度，避免七个选项在单行内溢出布局
+    marginRight: 6,
+    marginBottom: 6,
+    paddingTop: 7,
+    paddingBottom: 7,
+    paddingLeft: 11,
+    paddingRight: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 })
-
-
-// export default memo(() => {
-//   const t = useI18n()
-//   const isPlayHighQuality = useSettingValue('player.isPlayHighQuality')
-//   const setPlayHighQuality = (isPlayHighQuality: boolean) => {
-//     updateSetting({ 'player.isPlayHighQuality': isPlayHighQuality })
-//   }
-
-//   return (
-//     <View style={styles.content}>
-//       <CheckBoxItem check={isPlayHighQuality} onChange={setPlayHighQuality} label={t('setting_play_quality')} />
-//     </View>
-//   )
-// })
-
-
-// const styles = createStyle({
-//   content: {
-//     marginTop: 5,
-//   },
-// })
-

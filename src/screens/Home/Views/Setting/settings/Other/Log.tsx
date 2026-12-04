@@ -16,7 +16,6 @@ export default memo(() => {
   const alertRef = useRef<ConfirmAlertType>(null)
   const [logText, setLogText] = useState('')
   const isUnmountedRef = useRef(true)
-  const [isEnableSyncErrorLog, setIsEnableSyncErrorLog] = useState(global.lx.isEnableSyncLog)
   const [isEnableUserApiLog, setIsEnableUserApiLog] = useState(global.lx.isEnableUserApiLog)
 
   const getErrorLog = () => {
@@ -41,11 +40,6 @@ export default memo(() => {
     })
   }
 
-  const handleSetEnableSyncErrorLog = (enable: boolean) => {
-    setIsEnableSyncErrorLog(enable)
-    global.lx.isEnableSyncLog = enable
-  }
-
   const handleSetEnableUserApiLog = (enable: boolean) => {
     setIsEnableUserApiLog(enable)
     global.lx.isEnableUserApiLog = enable
@@ -63,7 +57,6 @@ export default memo(() => {
     <>
       <SubTitle title={t('setting_other_log')}>
         <View style={styles.checkBox}>
-          <CheckBoxItem check={isEnableSyncErrorLog} label={t('setting_other_log_sync_log')} onChange={handleSetEnableSyncErrorLog} />
           <CheckBoxItem check={isEnableUserApiLog} label={t('setting_other_log_user_api_log')} onChange={handleSetEnableUserApiLog} />
         </View>
         <View style={styles.btn}>
@@ -92,9 +85,10 @@ export default memo(() => {
 
 const styles = createStyle({
   checkBox: {
-    // paddingTop: 10,
-    paddingBottom: 15,
-    marginLeft: -25,
+    // 抵消 SubTitle 的左右内边距，让行分割线与其它设置行对齐
+    marginLeft: -16,
+    marginRight: -16,
+    paddingBottom: 12,
   },
   btn: {
     flexDirection: 'row',

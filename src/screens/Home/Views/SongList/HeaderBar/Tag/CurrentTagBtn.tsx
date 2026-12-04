@@ -1,6 +1,7 @@
 import Button from '@/components/common/Button'
 import Text from '@/components/common/Text'
 import { useI18n } from '@/lang'
+import { useTheme } from '@/store/theme/hook'
 import { createStyle } from '@/utils/tools'
 import { forwardRef, useImperativeHandle, useState } from 'react'
 
@@ -15,6 +16,7 @@ export interface CurrentTagBtnType {
 
 export default forwardRef<CurrentTagBtnType, CurrentTagBtnProps>(({ onShowList }, ref) => {
   const t = useI18n()
+  const theme = useTheme()
   const [name, setName] = useState('')
 
   useImperativeHandle(ref, () => ({
@@ -26,7 +28,7 @@ export default forwardRef<CurrentTagBtnType, CurrentTagBtnProps>(({ onShowList }
 
   return (
     <Button style={styles.btn} onPress={onShowList}>
-      <Text style={styles.sourceMenu}>{name}</Text>
+      <Text style={styles.sourceMenu} color={theme['c-button-font']}>{name}</Text>
     </Button>
   )
 })

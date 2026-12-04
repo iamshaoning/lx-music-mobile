@@ -6,6 +6,7 @@ import { FlatList, ScrollView, TouchableOpacity, View, type FlatListProps as _Fl
 import { scaleSizeH } from '@/utils/pixelRatio'
 import { useTheme } from '@/store/theme/hook'
 import { Icon } from '@/components/common/Icon'
+import LucideIcon from '@/components/common/LucideIcon'
 import { useHorizontalMode, useUnmounted } from '@/utils/hooks'
 import { useI18n } from '@/lang'
 import Button from '@/components/common/Button'
@@ -106,7 +107,7 @@ const ListItem = memo(({ info, onPlay, onOpenDetail }: {
           <Icon name="share" style={{ color: theme['c-button-font'] }} size={18} />
         </Button>
         <Button style={styles.listItemBtn} onPress={() => { onPlay(info) }}>
-          <Icon name="play" style={{ color: theme['c-button-font'] }} size={18} />
+          <LucideIcon name="play" style={{ tintColor: theme['c-button-font'] }} size={18} />
         </Button>
       </View>
     </View>

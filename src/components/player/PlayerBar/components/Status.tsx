@@ -1,26 +1,18 @@
 import { useLrcPlay } from '@/plugins/lyric'
-import { useIsPlay, useStatusText } from '@/store/player/hook'
-// import { createStyle } from '@/utils/tools'
+import { useIsPlay, useStatusText, usePlayerMusicInfo } from '@/store/player/hook'
+import { useI18n } from '@/lang'
 import Text from '@/components/common/Text'
 
 
-export default ({ autoUpdate }: { autoUpdate: boolean }) => {
+export default ({ autoUpdate, size = 12 }: { autoUpdate: boolean, size?: number }) => {
   const { text } = useLrcPlay(autoUpdate)
   const statusText = useStatusText()
   const isPlay = useIsPlay()
+  const musicInfo = usePlayerMusicInfo()
+  const t = useI18n()
   // console.log('render status')
 
-  const status = isPlay ? text : statusText
+  const status = musicInfo.id ? (isPlay ? text : statusText) : t('player_bar_no_lyric')
 
-  return <Text numberOfLines={1} size={12}>{status}</Text>
+  return <Text numberOfLines={1} size={size}>{status}</Text>
 }
-
-// const styles = createStyle({
-//   text: {
-//     // fontSize: 10,
-//     // lineHeight: 18,
-//     // height: 18,
-//     // height: '100%',
-//     // backgroundColor: 'rgba(0,0,0,0.2)',
-//   },
-// })

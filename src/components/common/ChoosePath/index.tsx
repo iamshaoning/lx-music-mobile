@@ -120,7 +120,6 @@ export default forwardRef<ChoosePathType, ChoosePathProps>(({
         ref={confirmAlertRef}
         onCancel={handleTipsCancel}
         onConfirm={handleTipsConfirm}
-        bgHide={false}
         closeBtn={false}
         showConfirm={!deny}
         cancelText={t('disagree')}

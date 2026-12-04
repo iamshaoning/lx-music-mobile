@@ -76,7 +76,8 @@ export async function pushHomeScreen() {
                 backgroundColor: theme['c-content-background'],
               },
               layout: {
-                componentBackgroundColor: theme['c-content-background'],
+                // 与页面主背景一致，避免横屏刘海/挖孔区域颜色不一致
+                componentBackgroundColor: theme['c-main-background'],
               },
             },
           },
@@ -185,13 +186,37 @@ export function pushPlayDetailScreen(componentId: string, skipAnimation = false)
               // },
             },
             pop: {
-              content: {
-                translationX: {
-                  from: 0,
-                  to: windowSizeTools.getSize().width,
-                  duration: 300,
+              sharedElementTransitions: [
+                {
+                  fromId: NAV_SHEAR_NATIVE_IDS.playDetail_pic,
+                  toId: NAV_SHEAR_NATIVE_IDS.playDetail_pic,
+                  interpolation: { type: 'spring' },
                 },
-              },
+              ],
+              elementTransitions: [
+                {
+                  id: NAV_SHEAR_NATIVE_IDS.playDetail_header,
+                  alpha: {
+                    to: 0,
+                    duration: 250,
+                  },
+                  translationY: {
+                    to: -32,
+                    duration: 250,
+                  },
+                },
+                {
+                  id: NAV_SHEAR_NATIVE_IDS.playDetail_player,
+                  alpha: {
+                    to: 0,
+                    duration: 250,
+                  },
+                  translationY: {
+                    to: 32,
+                    duration: 250,
+                  },
+                },
+              ],
             },
           },
         },

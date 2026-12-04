@@ -26,13 +26,13 @@ export default ({ name, list, onTagChange, activeId }: TagGroupProps) => {
         {list.map(item => (
           activeId == item.id
             ? (
-                <View style={{ ...styles.tagButton, backgroundColor: theme['c-button-background'] }} key={item.id}>
-                  <Text style={styles.tagButtonText} color={theme['c-primary-font-active']}>{item.name}</Text>
+                <View style={{ ...styles.tagButton, backgroundColor: theme['c-accent-soft'] }} key={item.id}>
+                  <Text style={styles.tagButtonText} color={theme['c-accent']}>{item.name}</Text>
                 </View>
               )
             : (
                 <Button
-                  style={{ ...styles.tagButton, backgroundColor: theme['c-button-background'] }}
+                  style={{ ...styles.tagButton, backgroundColor: theme['c-surface-subtle'] }}
                   key={item.id}
                   onPress={() => { onTagChange(item.name, item.id) }}
                 >
@@ -56,15 +56,15 @@ const styles = createStyle({
     flexWrap: 'wrap',
   },
   tagButton: {
-    // marginRight: 10,
-    borderRadius: 4,
-    marginRight: 10,
-    marginBottom: 10,
+    borderRadius: 16,
+    marginRight: 8,
+    marginBottom: 8,
+    maxWidth: '100%',
   },
   tagButtonText: {
     fontSize: 13,
-    paddingLeft: 12,
-    paddingRight: 12,
+    paddingLeft: 14,
+    paddingRight: 14,
     paddingTop: 8,
     paddingBottom: 8,
   },

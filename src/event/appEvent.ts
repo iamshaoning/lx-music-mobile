@@ -1,7 +1,6 @@
 import { setNavActiveId } from '@/core/common'
 import Event from './Event'
 import commonState from '@/store/common/state'
-import { type Source as SonglistSource } from '@/store/songlist/state'
 import { type SearchType } from '@/store/search/state'
 
 
@@ -158,10 +157,6 @@ export class AppEvent extends Event {
     this.emit('musicInfoUpdate', musicInfo)
   }
 
-  changeMenuVisible(visible: boolean) {
-    this.emit('changeMenuVisible', visible)
-  }
-
   /**
    * 搜索类型改变事件
    * @param type
@@ -186,20 +181,13 @@ export class AppEvent extends Event {
     this.emit('changeLoveListVisible', visible)
   }
 
-  showSonglistTagList(source: SonglistSource, activeId: string) {
-    this.emit('showSonglistTagList', source, activeId)
-  }
-
-  hideSonglistTagList() {
-    this.emit('hideSonglistTagList')
-  }
-
   songlistTagInfoChange(name: string, id: string) {
     this.emit('songlistTagInfoChange', name, id)
   }
 
-  selectSyncMode(mode: LX.Sync.ModeType) {
-    this.emit('selectSyncMode', mode)
+  // 再次点击「探索」Tab 时，将探索页重置回搜索视图
+  exploreReset() {
+    this.emit('exploreReset')
   }
 }
 

@@ -125,6 +125,9 @@ export default () => {
         index: playerState.playInfo.playIndex,
       })
     }
+    // 切换歌曲时立即把进度条归零，避免新歌加载期间仍显示上一首的进度
+    setNowPlayTime(0)
+    setMaxplayTime(0)
   }
 
   // watch(() => playerState.progress.nowPlayTime, (newValue, oldValue) => {

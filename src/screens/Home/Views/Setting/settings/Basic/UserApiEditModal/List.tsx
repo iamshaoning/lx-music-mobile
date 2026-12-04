@@ -126,7 +126,7 @@ export default () => {
 const styles = createStyle({
   scrollView: {
     paddingHorizontal: 7,
-    flexGrow: 0,
+    flexGrow: 1,
   },
   list: {
     paddingBottom: 15,

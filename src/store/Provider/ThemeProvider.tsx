@@ -1,6 +1,8 @@
 import { memo, useEffect, useState } from 'react'
 
 import themeState, { ThemeContext } from '../theme/state'
+import AppDialog from '@/components/common/AppDialog'
+import AppToast from '@/components/common/AppToast'
 
 
 export default memo(({ children }: {
@@ -23,6 +25,8 @@ export default memo(({ children }: {
   return (
     <ThemeContext.Provider value={theme}>
       {children}
+      <AppToast />
+      <AppDialog />
     </ThemeContext.Provider>
   )
 })

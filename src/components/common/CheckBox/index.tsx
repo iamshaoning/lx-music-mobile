@@ -21,9 +21,11 @@ export interface CheckBoxProps {
 
   helpTitle?: string
   helpDesc?: string
+  // 是否禁用组件自身的点击响应（由外层容器统一处理整行点击）
+  disableTouch?: boolean
 }
 
-export default ({ check, label, children, onChange, helpTitle, helpDesc, disabled = false, need = false, marginRight = 0, marginBottom = 0, size = 1 }: CheckBoxProps) => {
+export default ({ check, label, children, onChange, helpTitle, helpDesc, disabled = false, need = false, marginRight = 0, marginBottom = 0, size = 1, disableTouch = false }: CheckBoxProps) => {
   const theme = useTheme()
   const [isDisabled, setDisabled] = useState(false)
   const tintColors = {
@@ -82,10 +84,18 @@ export default ({ check, label, children, onChange, helpTitle, helpDesc, disable
         )
       : (
           <View style={contentStyle}>
-            <CheckBox status={check ? 'checked' : 'unchecked'} disabled={isDisabled} onPress={handleLabelPress} tintColors={tintColors} size={size} />
-            <TouchableOpacity style={labelStyle} activeOpacity={0.3} onPress={handleLabelPress}>
-              {label ? <Text style={styles.name} size={15 * size}>{label}</Text> : children}
-            </TouchableOpacity>
+            <View pointerEvents={disableTouch ? 'none' : 'auto'}>
+              <CheckBox status={check ? 'checked' : 'unchecked'} disabled={isDisabled} onPress={disableTouch ? undefined : handleLabelPress} tintColors={tintColors} size={size} />
+            </View>
+            {
+              disableTouch
+                ? <View style={labelStyle}>
+                    {label ? <Text style={styles.name} size={15 * size}>{label}</Text> : children}
+                  </View>
+                : <TouchableOpacity style={labelStyle} activeOpacity={0.3} onPress={handleLabelPress}>
+                    {label ? <Text style={styles.name} size={15 * size}>{label}</Text> : children}
+                  </TouchableOpacity>
+            }
             {helpComponent}
           </View>
         )

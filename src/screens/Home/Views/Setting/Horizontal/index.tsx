@@ -5,6 +5,7 @@ import Main, { type MainType } from '../Main'
 import { createStyle } from '@/utils/tools'
 import { BorderWidths } from '@/theme'
 import { useTheme } from '@/store/theme/hook'
+import { PLAYER_BAR_BOTTOM_INSET } from '@/config/constant'
 
 const styles = createStyle({
   container: {
@@ -18,10 +19,8 @@ const styles = createStyle({
     borderRightWidth: BorderWidths.normal,
   },
   main: {
-    paddingLeft: 15,
-    paddingRight: 15,
-    paddingTop: 15,
-    paddingBottom: 15,
+    paddingTop: 0,
+    paddingBottom: 24,
     flex: 0,
   },
 })
@@ -35,7 +34,7 @@ export default () => {
       <View style={{ ...styles.nav, borderRightColor: theme['c-border-background'] }}>
         <NavList onChangeId={(id) => mainRef.current?.setActiveId(id)} />
       </View>
-      <ScrollView keyboardShouldPersistTaps={'always'}>
+      <ScrollView keyboardShouldPersistTaps={'always'} contentContainerStyle={{ paddingBottom: PLAYER_BAR_BOTTOM_INSET + 24 }}>
         <View style={styles.main}>
           <Main ref={mainRef} />
         </View>

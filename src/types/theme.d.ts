@@ -279,6 +279,15 @@ declare global {
       'c-list-header-border-bottom': string
       'c-content-background': string
       'c-border-background': string
+      // 语义化颜色，用于新版界面风格
+      'c-surface': string
+      'c-surface-subtle': string
+      'c-surface-elevated': string
+      'c-separator': string
+      'c-text-secondary': string
+      'c-text-tertiary': string
+      'c-accent': string
+      'c-accent-soft': string
       'bg-image'?: ImageSourcePropType
     }
 

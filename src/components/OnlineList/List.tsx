@@ -31,6 +31,8 @@ export interface ListProps {
   ListHeaderComponent?: FlatListType['ListEmptyComponent']
   checkHomePagerIdle: boolean
   rowType?: RowInfoType
+  // 列表底部预留高度（用于避开悬浮播放栏）
+  bottomInset?: number
 }
 export interface ListType {
   setList: (list: LX.Music.MusicInfoOnline[], isAppend: boolean, showSource: boolean) => void
@@ -55,6 +57,7 @@ const List = forwardRef<ListType, ListProps>(({
   ListHeaderComponent,
   checkHomePagerIdle,
   rowType,
+  bottomInset,
 }, ref) => {
   // const t = useI18n()
   const theme = useTheme()
@@ -233,6 +236,7 @@ const List = forwardRef<ListType, ListProps>(({
     <FlatList
       ref={flatListRef}
       style={styles.list}
+      contentContainerStyle={bottomInset ? { paddingBottom: bottomInset } : undefined}
       data={currentList}
       numColumns={rowInfo.current.rowNum}
       horizontal={false}

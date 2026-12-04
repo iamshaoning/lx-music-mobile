@@ -1,5 +1,7 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
+import { Icon } from '@/components/common/Icon'
+import { useTheme } from '@/store/theme/hook'
 
 // import { useGetter, useDispatch } from '@/store'
 // import Tag from './Tag'
@@ -9,10 +11,8 @@ import { createStyle } from '@/utils/tools'
 import SourceSelector, {
   type SourceSelectorType,
 } from './SourceSelector'
-import { useTheme } from '@/store/theme/hook'
 // import { BorderWidths } from '@/theme'
 import ActiveListName, { type ActiveListNameType } from './ActiveListName'
-import { BorderWidths } from '@/theme'
 
 export interface HeaderBarProps {
   onShowBound: () => void
@@ -38,7 +38,10 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onShowBound, onSourc
 
 
   return (
-    <View style={{ ...styles.currentList, borderBottomColor: theme['c-border-background'] }}>
+    <View style={styles.currentList}>
+      <TouchableOpacity style={styles.backBtn} onPress={() => { global.app_event.exploreReset() }} hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}>
+        <Icon name="chevron-left" size={22} color={theme['c-font']} />
+      </TouchableOpacity>
       <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} />
       <ActiveListName ref={activeListNameRef} onShowBound={onShowBound} />
     </View>
@@ -48,12 +51,20 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onShowBound, onSourc
 const styles = createStyle({
   currentList: {
     flexDirection: 'row',
-    height: 38,
+    height: 52,
+    alignItems: 'center',
+    paddingLeft: 4,
     zIndex: 2,
     // paddingRight: 10,
-    borderBottomWidth: BorderWidths.normal,
   },
   selector: {
     width: 86,
+  },
+  backBtn: {
+    height: '100%',
+    paddingLeft: 10,
+    paddingRight: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 })

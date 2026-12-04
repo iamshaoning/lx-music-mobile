@@ -7,13 +7,14 @@ import { type Source } from '@/store/songlist/state'
 
 export interface TagProps {
   onTagChange: (name: string, id: string) => void
+  onShowList: () => void
 }
 
 export interface TagType {
   setSelectedTagInfo: (source: Source, name: string, activeId: string) => void
 }
 
-export default forwardRef<TagType, TagProps>(({ onTagChange }, ref) => {
+export default forwardRef<TagType, TagProps>(({ onTagChange, onShowList }, ref) => {
   // console.log('render tag btn')
   const currentTagBtnRef = useRef<CurrentTagBtnType>(null)
   // const tagPopupRef = useRef<TagPopupType>(null)
@@ -41,7 +42,7 @@ export default forwardRef<TagType, TagProps>(({ onTagChange }, ref) => {
   }))
 
   const handleShowList = () => {
-    global.app_event.showSonglistTagList(tagInfoRef.current.source, tagInfoRef.current.activeId)
+    onShowList()
   }
 
   // const handleChangeTag: TagProps['onTagChange'] = (name, id) => {

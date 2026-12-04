@@ -1,33 +1,26 @@
-import { initSetting, showPactModal } from '@/core/common'
+import { initSetting } from '@/core/common'
 import registerPlaybackService from '@/plugins/player/service'
 import initTheme from './theme'
 import initI18n from './i18n'
 import initUserApi from './userApi'
 import initPlayer from './player'
 import dataInit from './dataInit'
-import initSync from './sync'
-import initCommonState from './common'
 import { initDeeplink } from './deeplink'
 import { setApiSource } from '@/core/apiSource'
 import commonActions from '@/store/common/action'
-import settingState from '@/store/setting/state'
-import { checkUpdate } from '@/core/version'
 import { bootLog } from '@/utils/bootLog'
-import { cheatTip } from '@/utils/tools'
+import { checkIgnoringBatteryOptimization, checkNotificationPermission } from '@/utils/tools'
 
 let isFirstPush = true
 const handlePushedHomeScreen = async() => {
-  await cheatTip()
-  if (settingState.setting['common.isAgreePact']) {
-    if (isFirstPush) {
-      isFirstPush = false
-      void checkUpdate()
-      void initDeeplink()
-    }
-  } else {
-    if (isFirstPush) isFirstPush = false
-    showPactModal()
-  }
+  if (!isFirstPush) return
+  isFirstPush = false
+  void initDeeplink()
+  // 等待界面与自定义弹窗宿主挂载后再检查权限，避免回退到系统原生弹窗样式
+  setTimeout(() => {
+    void checkNotificationPermission()
+    void checkIgnoringBatteryOptimization()
+  }, 1200)
 }
 
 let isInited = false
@@ -38,11 +31,10 @@ export default async() => {
   bootLog('Font size changed.')
   const setting = await initSetting()
   bootLog('Setting inited.')
-  // console.log(setting)
 
   await initTheme(setting)
   bootLog('Theme inited.')
-  await initI18n(setting)
+  await initI18n()
   bootLog('I18n inited.')
 
   await initUserApi(setting)
@@ -57,13 +49,6 @@ export default async() => {
   bootLog('Player inited.')
   await dataInit(setting)
   bootLog('Data inited.')
-  await initCommonState(setting)
-  bootLog('Common State inited.')
-
-  void initSync(setting)
-  bootLog('Sync inited.')
-
-  // syncSetting()
 
   isInited ||= true
 

@@ -15,6 +15,15 @@ const styles = createStyle({
     flex: 1,
     overflow: 'hidden',
   },
+  body: {
+    flex: 1,
+  },
+  playerBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
 })
 
 export default () => {
@@ -22,12 +31,17 @@ export default () => {
     <>
       <StatusBar />
       <View style={styles.container}>
-        <Aside />
         <View style={styles.content}>
           <Header />
-          <Main />
-          <PlayerBar isHome />
+          <View style={styles.body}>
+            <Main />
+            {/* 与竖屏一致，播放栏悬浮在内容上方 */}
+            <View style={styles.playerBar} pointerEvents="box-none">
+              <PlayerBar isHome />
+            </View>
+          </View>
         </View>
+        <Aside />
       </View>
     </>
   )

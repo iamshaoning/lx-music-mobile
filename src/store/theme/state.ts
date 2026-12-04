@@ -245,14 +245,23 @@ const theme = {
   'c-900': 'rgb(55,55,55)',
   'c-950': 'rgb(44,44,44)',
   'c-1000': 'rgb(33, 33, 33)',
+
+  'c-surface': 'rgba(255, 255, 255, 0.94)',
+  'c-surface-subtle': 'rgba(242, 242, 247, 0.94)',
+  'c-surface-elevated': 'rgba(255, 255, 255, 0.99)',
+  'c-separator': 'rgba(0, 0, 0, 0.07)',
+  'c-text-secondary': 'rgba(60, 60, 67, 0.6)',
+  'c-text-tertiary': 'rgba(60, 60, 67, 0.36)',
+  'c-accent': 'rgb(250, 45, 72)',
+  'c-accent-soft': 'rgba(250, 45, 72, 0.1)',
 }
 
 const state: InitState = {
   shouldUseDarkColors: false,
   theme: {
     ...theme,
-    'c-app-background': theme['c-primary-light-600-alpha-600'],
-    'c-main-background': 'rgba(255, 255, 255, 0.9)',
+    'c-app-background': 'rgba(250, 250, 252, 1)',
+    'c-main-background': 'rgba(250, 250, 252, 1)',
 
     'c-badge-primary': theme['c-primary'],
     'c-badge-secondary': '#4baed5',

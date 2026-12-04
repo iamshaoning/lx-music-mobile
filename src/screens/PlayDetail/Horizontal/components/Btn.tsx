@@ -6,7 +6,7 @@ import { scaleSizeW } from '@/utils/pixelRatio'
 
 import { HEADER_HEIGHT } from '@/config/constant'
 export const BTN_WIDTH = scaleSizeW(HEADER_HEIGHT)
-export const BTN_ICON_SIZE = 20
+export const BTN_ICON_SIZE = 22
 
 export default ({ icon, size, color, onPress, onLongPress }: {
   icon: string
@@ -28,9 +28,5 @@ const styles = createStyle({
     // marginLeft: 5,
     justifyContent: 'center',
     alignItems: 'center',
-
-    // backgroundColor: '#ccc',
-    shadowOpacity: 1,
-    textShadowRadius: 1,
   },
 })

@@ -15,8 +15,11 @@ export default ({ title, children }: Props) => {
 
   return (
     <View style={styles.container}>
-      <Text style={{ ...styles.title, borderLeftColor: theme['c-primary'] }} size={16} >{title}</Text>
-      <View>
+      <View style={styles.titleRow}>
+        <View style={{ ...styles.accent, backgroundColor: theme['c-accent'] }} />
+        <Text style={styles.title} size={17} color={theme['c-font']}>{title}</Text>
+      </View>
+      <View style={{ ...styles.card, backgroundColor: theme['c-surface-subtle'] }}>
         {children}
       </View>
     </View>
@@ -29,10 +32,29 @@ const styles = createStyle({
     // paddingLeft: 10,
     // backgroundColor: 'rgba(0,0,0,0.2)',
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 16,
+    paddingTop: 24,
+    paddingBottom: 10,
+  },
+  accent: {
+    width: 3,
+    height: 16,
+    borderRadius: 2,
+    marginRight: 8,
+  },
   title: {
-    borderLeftWidth: 5,
-    paddingLeft: 12,
-    marginBottom: 10,
-    // lineHeight: 16,
+    fontWeight: '700',
+    letterSpacing: 0.2,
+  },
+  card: {
+    marginLeft: 12,
+    marginRight: 12,
+    borderRadius: 14,
+    paddingTop: 2,
+    paddingBottom: 2,
+    overflow: 'hidden',
   },
 })

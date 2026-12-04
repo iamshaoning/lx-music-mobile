@@ -1,6 +1,10 @@
 export const HEADER_HEIGHT = 42
 export const LIST_ITEM_HEIGHT = 54
 export const LIST_SCROLL_POSITION_KEY = '__LIST_SCROLL_POSITION_KEY__'
+// 悬浮 mini 播放栏占用的高度（含外边距），Home 页面列表底部需预留同等高度，避免最后一项被遮挡
+export const PLAYER_BAR_BOTTOM_INSET = 72
+// 列表类页面底部留白（列表自身带有底部状态文字，留白比设置页略小）
+export const LIST_BOTTOM_INSET = 60
 
 export const SPLIT_CHAR = {
   DISLIKE_NAME: '@',
@@ -51,30 +55,21 @@ export const storageDataPrefix = {
   musicOtherSource: '@music_other_source__',
   playInfo: '@play_info',
 
-  syncAuthKey: '@sync_auth_key',
-  syncHost: '@sync_host',
-  syncHostHistory: '@sync_host_history',
-
   openStoragePath: '@open_storage_path',
   selectedManagedFolder: '@selected_managed_folder',
   notificationTipEnable: '@notification_tip_enable',
   ignoringBatteryOptimizationTipEnable: '@ignoring_battery_optimization_tip_enable',
 
   searchHistoryList: '@search_history_list',
+  myListExpandedId: '@my_list_expanded_id',
   listUpdateInfo: '@list_update_info',
-  ignoreVersion: '@ignore_version',
-  ignoreVersionFailTipTimeKey: '@ignore_version_fail_tip_time',
   leaderboardSetting: '@leaderboard_setting',
   songListSetting: '@songist_setting',
   searchSetting: '@search_setting',
 
   fontSize: '@font_size',
 
-  theme: '@theme',
-
-  cheatTip: '@cheat_tip',
   remoteLyricTip: '@remote_lyric_tip',
-
   dislikeList: '@dislike_list',
 
   userApi: '@user_api__',
@@ -89,21 +84,16 @@ export const storageDataPrefixOld = {
   // lyric: '@lyric__',
   // musicUrl: '@music_url__',
   playInfo: '@play_info',
-  syncAuthKey: '@sync_auth_key',
-  syncHost: '@sync_host',
-  syncHostHistory: '@sync_host_history',
   notificationTipEnable: '@notification_tip_enable',
 } as const
 
-export const APP_PROVIDER_NAME = 'cn.toside.music.mobile.provider'
+export const APP_PROVIDER_NAME = 'cn.shaoning.music.provider'
 
 
 export const NAV_MENUS = [
+  // 歌单、排行榜已整合进「探索」页，不再作为独立导航
   { id: 'nav_search', icon: 'search-2' },
-  { id: 'nav_songlist', icon: 'album' },
-  { id: 'nav_top', icon: 'leaderboard' },
   { id: 'nav_love', icon: 'love' },
-  // { id: 'download', icon: 'download-2' },
   { id: 'nav_setting', icon: 'setting' },
 ] as const
 

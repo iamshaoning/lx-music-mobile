@@ -1,12 +1,10 @@
 import { TouchableOpacity, View } from 'react-native'
-import { Icon } from '@/components/common/Icon'
+import LucideIcon from '@/components/common/LucideIcon'
 import { useTheme } from '@/store/theme/hook'
-// import { useIsPlay } from '@/store/player/hook'
 import { playNext, playPrev, togglePlay } from '@/core/player/player'
 import { useIsPlay } from '@/store/player/hook'
 import { createStyle } from '@/utils/tools'
 import { useWindowSize } from '@/utils/hooks'
-import { BTN_WIDTH } from './MoreBtn/Btn'
 import { useMemo } from 'react'
 
 const PrevBtn = ({ size }: { size: number }) => {
@@ -16,10 +14,11 @@ const PrevBtn = ({ size }: { size: number }) => {
   }
   return (
     <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size }} activeOpacity={0.5} onPress={handlePlayPrev}>
-      <Icon name='prevMusic' color={theme['c-button-font']} rawSize={size * 0.7} />
+      <LucideIcon name="skip-back" color={theme['c-font']} size={size * 0.54} />
     </TouchableOpacity>
   )
 }
+
 const NextBtn = ({ size }: { size: number }) => {
   const theme = useTheme()
   const handlePlayNext = () => {
@@ -27,7 +26,7 @@ const NextBtn = ({ size }: { size: number }) => {
   }
   return (
     <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size }} activeOpacity={0.5} onPress={handlePlayNext}>
-      <Icon name='nextMusic' color={theme['c-button-font']} rawSize={size * 0.7} />
+      <LucideIcon name="skip-forward" color={theme['c-font']} size={size * 0.54} />
     </TouchableOpacity>
   )
 }
@@ -36,53 +35,51 @@ const TogglePlayBtn = ({ size }: { size: number }) => {
   const theme = useTheme()
   const isPlay = useIsPlay()
   return (
-    <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size }} activeOpacity={0.5} onPress={togglePlay}>
-      <Icon name={isPlay ? 'pause' : 'play'} color={theme['c-button-font']} rawSize={size * 0.7} />
+    <TouchableOpacity
+      style={{ ...styles.playBtn, width: size, height: size, borderRadius: size / 2, backgroundColor: theme['c-accent'] }}
+      activeOpacity={0.8}
+      onPress={togglePlay}
+    >
+      <LucideIcon name={isPlay ? 'pause' : 'play'} color="#fff" size={size * (isPlay ? 0.36 : 0.4)} />
     </TouchableOpacity>
   )
 }
 
-const MAX_SIZE = BTN_WIDTH * 1.6
-const MIN_SIZE = BTN_WIDTH * 1.2
+const MIN_SIZE = 54
+const MAX_SIZE = 68
 
 export default () => {
   const winSize = useWindowSize()
-  const maxHeight = Math.max(winSize.height * 0.11, MIN_SIZE)
-  const containerStyle = useMemo(() => {
-    return {
-      ...styles.conatiner,
-      maxHeight,
-    }
-  }, [maxHeight])
-  const size = Math.min(Math.max(winSize.width * 0.33 * global.lx.fontSize * 0.4, MIN_SIZE), MAX_SIZE, maxHeight)
+  const playSize = useMemo(() => {
+    return Math.min(Math.max(winSize.width * 0.16, MIN_SIZE), MAX_SIZE)
+  }, [winSize.width])
+  const sideSize = useMemo(() => Math.round(playSize * 1.15), [playSize])
 
   return (
-    <View style={containerStyle}>
-      <PrevBtn size={size} />
-      <TogglePlayBtn size={size}/>
-      <NextBtn size={size} />
+    <View style={styles.container}>
+      <PrevBtn size={sideSize} />
+      <TogglePlayBtn size={playSize} />
+      <NextBtn size={sideSize} />
     </View>
   )
 }
 
 
 const styles = createStyle({
-  conatiner: {
+  container: {
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    justifyContent: 'center',
     alignItems: 'center',
-    flexGrow: 1,
-    flexShrink: 1,
-    paddingHorizontal: '4%',
-    paddingVertical: 22,
-    // backgroundColor: 'rgba(0, 0, 0, .1)',
+    paddingVertical: 14,
   },
   cotrolBtn: {
     justifyContent: 'center',
     alignItems: 'center',
-
-    // backgroundColor: '#ccc',
-    shadowOpacity: 1,
-    textShadowRadius: 1,
+  },
+  playBtn: {
+    marginLeft: 18,
+    marginRight: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 })

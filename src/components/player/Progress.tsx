@@ -8,11 +8,11 @@ import { useTheme } from '@/store/theme/hook'
 
 
 const DefaultBar = memo(() => {
-  // const theme = useTheme()
+  const theme = useTheme()
 
   return <View style={{
     ...styles.progressBar,
-    // backgroundColor: theme['c-primary-light-200-alpha-900'],
+    backgroundColor: theme['c-separator'],
     position: 'absolute',
     width: '100%',
     left: 0,
@@ -23,7 +23,7 @@ const DefaultBar = memo(() => {
 const BufferedBar = memo(({ progress }: { progress: number }) => {
   // console.log(bufferedProgress)
   const theme = useTheme()
-  return <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-600-alpha-900'], position: 'absolute', width: `${progress * 100}%`, left: 0, top: 0 }}></View>
+  return <View style={{ ...styles.progressBar, backgroundColor: theme['c-accent-soft'], position: 'absolute', width: `${progress * 100}%`, left: 0, top: 0 }}></View>
 })
 
 const PreassBar = memo(({ onDragState, setDragProgress, onSetProgress }: {
@@ -67,11 +67,12 @@ const PreassBar = memo(({ onDragState, setDragProgress, onSetProgress }: {
 })
 
 
-export const ProgressPlain = ({ progress, duration, buffered, paddingTop }: {
+export const ProgressPlain = ({ progress, duration, buffered, paddingTop, barHeight }: {
   progress: number
   duration: number
   buffered: number
   paddingTop?: number
+  barHeight?: number
 }) => {
   // const { progress } = usePlayTimeBuffer()
   const theme = useTheme()
@@ -85,21 +86,24 @@ export const ProgressPlain = ({ progress, duration, buffered, paddingTop }: {
 
   return (
     <View style={{ ...styles.progress, paddingTop }}>
-      <View style={{ flex: 1 }}>
-        <DefaultBar />
-        <BufferedBar progress={buffered} />
-        <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+      <View style={{ flex: 1, justifyContent: 'center' }}>
+        <View style={barHeight ? { height: barHeight } : { flex: 1 }}>
+          <DefaultBar />
+          <BufferedBar progress={buffered} />
+          <View style={{ ...styles.progressBar, backgroundColor: theme['c-accent'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+        </View>
       </View>
       <View style={styles.pressBar} />
     </View>
   )
 }
 
-const Progress = ({ progress, duration, buffered, paddingTop }: {
+const Progress = ({ progress, duration, buffered, paddingTop, barHeight }: {
   progress: number
   duration: number
   buffered: number
   paddingTop?: number
+  barHeight?: number
 }) => {
   // const { progress } = usePlayTimeBuffer()
   const theme = useTheme()
@@ -118,20 +122,22 @@ const Progress = ({ progress, duration, buffered, paddingTop }: {
 
   return (
     <View style={{ ...styles.progress, paddingTop }}>
-      <View style={{ flex: 1 }}>
-        <DefaultBar />
-        <BufferedBar progress={buffered} />
-        {
-          draging
-            ? (
-                <>
-                  <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-200-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
-                  <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-100-alpha-800'], width: `${dragProgress * 100}%`, position: 'absolute', left: 0, top: 0 }} />
-                </>
-              ) : (
-                <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
-              )
-        }
+      <View style={{ flex: 1, justifyContent: 'center' }}>
+        <View style={barHeight ? { height: barHeight } : { flex: 1 }}>
+          <DefaultBar />
+          <BufferedBar progress={buffered} />
+          {
+            draging
+              ? (
+                  <>
+                    <View style={{ ...styles.progressBar, backgroundColor: theme['c-accent-soft'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+                    <View style={{ ...styles.progressBar, backgroundColor: theme['c-accent'], width: `${dragProgress * 100}%`, position: 'absolute', left: 0, top: 0 }} />
+                  </>
+                ) : (
+                  <View style={{ ...styles.progressBar, backgroundColor: theme['c-accent'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+                )
+          }
+        </View>
       </View>
       <PreassBar onDragState={setDraging} setDragProgress={setDragProgress} onSetProgress={onSetProgress} />
       {/* <View style={{ ...styles.progressBar, height: '100%', width: progressStr }}><Pressable style={styles.progressDot}></Pressable></View> */}

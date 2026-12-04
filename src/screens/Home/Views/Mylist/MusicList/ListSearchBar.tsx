@@ -16,6 +16,8 @@ type SearchInputType = InputType
 
 const SearchInput = forwardRef<SearchInputType, SearchInputProps>(({ onSearch }, ref) => {
   const [text, setText] = useState('')
+  const t = useI18n()
+  const theme = useTheme()
 
   const handleChangeText = (text: string) => {
     setText(text)
@@ -25,11 +27,10 @@ const SearchInput = forwardRef<SearchInputType, SearchInputProps>(({ onSearch },
   return (
     <Input
       onChangeText={handleChangeText}
-      placeholder="Search for something..."
+      placeholder={t('search_placeholder')}
       value={text}
-      style={styles.input}
+      style={{ ...styles.input, backgroundColor: theme['c-surface-subtle'] }}
       // onFocus={showTipList}
-      clearBtn
       ref={ref}
     />
   )
@@ -157,7 +158,9 @@ const styles = createStyle({
     flex: 1,
   },
   input: {
-    height: '100%',
+    height: 34,
+    borderRadius: 8,
+    paddingHorizontal: 10,
   },
   btn: {
     // flex: 1,

@@ -258,26 +258,30 @@ export const updateOptions = async(options = {
   capabilities: [
     Capability.Play,
     Capability.Pause,
-    Capability.Stop,
     Capability.SeekTo,
     Capability.SkipToNext,
     Capability.SkipToPrevious,
+    Capability.JumpForward,
+    Capability.JumpBackward,
   ],
 
+  // 部分系统（如 HyperOS）的媒体通知固定为 5 个按钮位，动作不足时会从左侧开始填充，
+  // 导致上一曲/播放暂停/下一曲整体靠左，这里补齐 5 个动作让它们位于中间区域
   notificationCapabilities: [
+    Capability.JumpBackward,
+    Capability.SkipToPrevious,
     Capability.Play,
     Capability.Pause,
-    Capability.Stop,
     Capability.SkipToNext,
-    Capability.SkipToPrevious,
+    Capability.JumpForward,
   ],
 
   // // An array of capabilities that will show up when the notification is in the compact form on Android
   compactCapabilities: [
     Capability.Play,
     Capability.Pause,
-    Capability.Stop,
     Capability.SkipToNext,
+    Capability.SkipToPrevious,
   ],
 
   // Icons for the notification on Android (if you don't like the default ones)

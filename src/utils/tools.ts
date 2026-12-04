@@ -1,4 +1,4 @@
-import { Platform, ToastAndroid, BackHandler, Linking, Dimensions, Alert, Appearance, PermissionsAndroid, AppState, StyleSheet, type ScaledSize } from 'react-native'
+import { Platform, ToastAndroid, BackHandler, Linking, Dimensions, Appearance, PermissionsAndroid, AppState, StyleSheet, type ScaledSize } from 'react-native'
 // import ExtraDimensions from 'react-native-extra-dimensions-android'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { storageDataPrefix } from '@/config/constant'
@@ -11,6 +11,8 @@ import { scaleSizeH, scaleSizeW, setSpText } from './pixelRatio'
 import { toOldMusicInfo } from './index'
 import { stringMd5 } from 'react-native-quick-md5'
 import { windowSizeTools } from '@/utils/windowSizeTools'
+import { showAppDialog } from '@/utils/appDialog'
+import { showAppToast } from '@/utils/appToast'
 
 
 // https://stackoverflow.com/a/47349998
@@ -105,6 +107,7 @@ export const requestStoragePermission = async() => {
  * @param position 位置
  */
 export const toast = (message: string, duration: 'long' | 'short' = 'short', position: 'top' | 'center' | 'bottom' = 'bottom') => {
+  if (showAppToast(message, duration, position)) return
   let _duration
   switch (duration) {
     case 'long':
@@ -190,27 +193,16 @@ export const confirmDialog = async({
   confirmButtonText = global.i18n.t('dialog_confirm'),
   bgClose = true,
 }) => {
-  return new Promise<boolean>(resolve => {
-    Alert.alert(title, message, [
-      {
-        text: cancelButtonText,
-        onPress() {
-          resolve(false)
-        },
-      },
-      {
-        text: confirmButtonText,
-        onPress() {
-          resolve(true)
-        },
-      },
-    ], {
-      cancelable: bgClose,
-      onDismiss() {
-        resolve(false)
-      },
-    })
+  const result = await showAppDialog({
+    title,
+    message,
+    bgClose,
+    buttons: [
+      { text: cancelButtonText, value: 'cancel' },
+      { text: confirmButtonText, value: 'confirm', primary: true },
+    ],
   })
+  return result === 'confirm'
 }
 
 export const tipDialog = async({
@@ -219,20 +211,13 @@ export const tipDialog = async({
   btnText = global.i18n.t('dialog_confirm'),
   bgClose = true,
 }) => {
-  return new Promise<void>(resolve => {
-    Alert.alert(title, message, [
-      {
-        text: btnText,
-        onPress() {
-          resolve()
-        },
-      },
-    ], {
-      cancelable: bgClose,
-      onDismiss() {
-        resolve()
-      },
-    })
+  await showAppDialog({
+    title,
+    message,
+    bgClose,
+    buttons: [
+      { text: btnText, value: 'confirm', primary: true },
+    ],
   })
 }
 
@@ -246,40 +231,32 @@ export const checkNotificationPermission = async() => {
   if (isHide != null) return
   const enabled = await isNotificationsEnabled()
   if (enabled) return
-  return new Promise<void>((resolve) => {
-    Alert.alert(
-      global.i18n.t('notifications_check_title'),
-      global.i18n.t('notifications_check_tip'),
-      [
-        {
-          text: global.i18n.t('never_show'),
-          onPress: () => {
-            void saveData(storageDataPrefix.notificationTipEnable, '1')
-            toast(global.i18n.t('disagree_tip'))
-            resolve()
-          },
-        },
-        {
-          text: global.i18n.t('disagree'),
-          onPress: () => {
-            toast(global.i18n.t('disagree_tip'))
-            resolve()
-          },
-        },
-        {
-          text: global.i18n.t('agree_go'),
-          onPress: () => {
-            requestAnimationFrame(() => {
-              void requestNotificationPermission().then((result) => {
-                if (!result) toast(global.i18n.t('disagree_tip'))
-                resolve()
-              })
-            })
-          },
-        },
-      ],
-    )
+  const result = await showAppDialog({
+    title: global.i18n.t('notifications_check_title'),
+    message: global.i18n.t('notifications_check_tip'),
+    buttons: [
+      { text: global.i18n.t('never_show'), value: 'never' },
+      { text: global.i18n.t('disagree'), value: 'disagree' },
+      { text: global.i18n.t('agree_go'), value: 'agree', primary: true },
+    ],
   })
+  if (result == null) {
+    void saveData(storageDataPrefix.notificationTipEnable, '1')
+    return
+  }
+  if (result == 'never') {
+    void saveData(storageDataPrefix.notificationTipEnable, '1')
+    toast(global.i18n.t('disagree_tip'))
+    return
+  }
+  if (result == 'disagree') {
+    toast(global.i18n.t('disagree_tip'))
+    return
+  }
+  if (result == 'agree') {
+    const granted = await requestNotificationPermission()
+    if (!granted) toast(global.i18n.t('disagree_tip'))
+  }
 }
 
 
@@ -288,40 +265,32 @@ export const checkIgnoringBatteryOptimization = async() => {
   if (isHide != null) return
   const enabled = await isIgnoringBatteryOptimization()
   if (enabled) return
-  return new Promise<void>((resolve) => {
-    Alert.alert(
-      global.i18n.t('ignoring_battery_optimization_check_title'),
-      global.i18n.t('ignoring_battery_optimization_check_tip'),
-      [
-        {
-          text: global.i18n.t('never_show'),
-          onPress: () => {
-            void saveData(storageDataPrefix.ignoringBatteryOptimizationTipEnable, '1')
-            toast(global.i18n.t('disagree_tip'))
-            resolve()
-          },
-        },
-        {
-          text: global.i18n.t('disagree'),
-          onPress: () => {
-            toast(global.i18n.t('disagree_tip'))
-            resolve()
-          },
-        },
-        {
-          text: global.i18n.t('agree_to'),
-          onPress: () => {
-            requestAnimationFrame(() => {
-              void requestIgnoreBatteryOptimization().then((result) => {
-                if (!result) toast(global.i18n.t('disagree_tip'))
-                resolve()
-              })
-            })
-          },
-        },
-      ],
-    )
+  const result = await showAppDialog({
+    title: global.i18n.t('ignoring_battery_optimization_check_title'),
+    message: global.i18n.t('ignoring_battery_optimization_check_tip'),
+    buttons: [
+      { text: global.i18n.t('never_show'), value: 'never' },
+      { text: global.i18n.t('disagree'), value: 'disagree' },
+      { text: global.i18n.t('agree_to'), value: 'agree', primary: true },
+    ],
   })
+  if (result == null) {
+    void saveData(storageDataPrefix.ignoringBatteryOptimizationTipEnable, '1')
+    return
+  }
+  if (result == 'never') {
+    void saveData(storageDataPrefix.ignoringBatteryOptimizationTipEnable, '1')
+    toast(global.i18n.t('disagree_tip'))
+    return
+  }
+  if (result == 'disagree') {
+    toast(global.i18n.t('disagree_tip'))
+    return
+  }
+  if (result == 'agree') {
+    const granted = await requestIgnoreBatteryOptimization()
+    if (!granted) toast(global.i18n.t('disagree_tip'))
+  }
 }
 export const resetNotificationPermissionCheck = async() => {
   return removeData(storageDataPrefix.notificationTipEnable)
@@ -547,22 +516,6 @@ export const getRowInfo = (type: RowInfoType = 'full'): RowInfo => {
 
 export const toMD5 = stringMd5
 
-
-export const cheatTip = async() => {
-  const isRead = await getData<boolean>(storageDataPrefix.cheatTip)
-  if (isRead) return
-
-  return tipDialog({
-    title: '谨防被骗提示',
-    message: `1. 本项目无微信公众号之类的所谓「官方账号」，也未在小米、华为、vivo 等应用商店发布应用，商店内的「LX Music」「洛雪音乐」相关的应用全部属于假冒应用，谨防被骗！\n
-2. 本软件完全无广告且无引流（如需要加群、关注公众号之类才能使用或者升级）的行为，若你使用过程中遇到广告或者引流的信息，则表明你当前运行的软件是第三方修改版。\n
-3. 目前本项目的原始发布地址只有 GitHub，其他渠道均为第三方转载发布，可信度请自行鉴别。`,
-    btnText: '我知道了 (Close)',
-    bgClose: true,
-  }).then(() => {
-    void saveData(storageDataPrefix.cheatTip, true)
-  })
-}
 
 export const remoteLyricTip = async() => {
   const isRead = await getData<boolean>(storageDataPrefix.remoteLyricTip)

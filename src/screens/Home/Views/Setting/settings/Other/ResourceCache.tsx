@@ -58,7 +58,7 @@ export default memo(() => {
 
   return (
     <>
-      <SubTitle title={t('setting__other_resource_cache')}>
+      <SubTitle title={t('setting__other_resource_cache')} divider={false}>
         <View style={styles.cacheSize}>
           <Text>{cacheSize == null ? t('setting_other_cache_getting') : t('setting_other_cache_size') + cacheSize}</Text>
         </View>

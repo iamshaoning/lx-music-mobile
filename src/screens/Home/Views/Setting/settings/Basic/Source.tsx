@@ -96,7 +96,7 @@ export default memo(() => {
   }
 
   return (
-    <SubTitle title={t('setting_basic_source')}>
+    <SubTitle title={t('setting_basic_source')} divider>
       <View style={styles.list}>
         {
           list.map(({ id, name }) => <Item name={name} id={id} key={id} change={setApiSourceId} />)

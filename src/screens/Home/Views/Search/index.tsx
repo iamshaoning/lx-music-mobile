@@ -1,5 +1,9 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState, useCallback } from 'react'
 import { type LayoutChangeEvent, View } from 'react-native'
+import SongList from '../SongList'
+import Leaderboard from '../Leaderboard'
+import { useBackHandler } from '@/utils/hooks/useBackHandler'
+import commonState from '@/store/common/state'
 
 // import music from '@/utils/musicSdk'
 // import InsetShadow from 'react-native-inset-shadow'
@@ -13,7 +17,7 @@ import { getSearchSetting, saveSearchSetting } from '@/utils/data'
 import { createStyle } from '@/utils/tools'
 import TipList, { type TipListType } from './TipList'
 import List, { type ListType } from './List'
-import { addHistoryWord } from '@/core/search/search'
+import { addHistoryWord, setSearchText } from '@/core/search/search'
 
 
 interface SearchInfo {
@@ -22,7 +26,14 @@ interface SearchInfo {
   searchType: 'music' | 'songlist'
 }
 
-export default () => {
+interface SearchViewProps {
+  onOpenSonglist: () => void
+  onOpenLeaderboard: () => void
+  // 每次递增时清空当前搜索，回到搜索首页
+  resetKey: number
+}
+
+const SearchView = ({ onOpenSonglist, onOpenLeaderboard, resetKey }: SearchViewProps) => {
   const headerBarRef = useRef<HeaderBarType>(null)
   const searchTipListRef = useRef<TipListType>(null)
   const listRef = useRef<ListType>(null)
@@ -97,6 +108,16 @@ export default () => {
     }, 500)
   }
 
+  // resetKey 变化时（含组件重新挂载）清空搜索
+  useEffect(() => {
+    if (!resetKey) return
+    handleHideTipList()
+    headerBarRef.current?.setText('')
+    setSearchText('')
+    listRef.current?.loadList('', searchInfo.current.source, searchInfo.current.searchType)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resetKey])
+
   return (
     <View style={styles.container}>
       <HeaderBar
@@ -109,10 +130,48 @@ export default () => {
       />
       <View style={styles.content} onLayout={handleLayout}>
         <TipList ref={searchTipListRef} onSearch={handleSearch} />
-        <List ref={listRef} onSearch={handleSearch} />
+        <List ref={listRef} onSearch={handleSearch} onOpenSonglist={onOpenSonglist} onOpenLeaderboard={onOpenLeaderboard} />
       </View>
     </View>
   )
+}
+
+export default () => {
+  const [view, setView] = useState<'search' | 'songlist' | 'leaderboard'>('search')
+  const [resetKey, setResetKey] = useState(0)
+
+  useEffect(() => {
+    const handleReset = () => { setView('search') }
+    global.app_event.on('exploreReset', handleReset)
+    return () => {
+      global.app_event.off('exploreReset', handleReset)
+    }
+  }, [])
+
+  useBackHandler(useCallback(() => {
+    if (commonState.navActiveId != 'nav_search') return false
+    if (view != 'search') {
+      setView('search')
+      return true
+    }
+    // 使用全局搜索状态判断，页面被切走再切回时依然有效
+    if (searchState.searchText) {
+      setResetKey(key => key + 1)
+      return true
+    }
+    return false
+  }, [view]))
+
+  switch (view) {
+    case 'songlist': return <SongList />
+    case 'leaderboard': return <Leaderboard />
+    default:
+      return <SearchView
+        resetKey={resetKey}
+        onOpenSonglist={() => { setView('songlist') }}
+        onOpenLeaderboard={() => { setView('leaderboard') }}
+      />
+  }
 }
 
 const styles = createStyle({

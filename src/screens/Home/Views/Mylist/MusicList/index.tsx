@@ -17,7 +17,12 @@ import MetadataEditModal, { type MetadataEditType, type MetadataEditProps } from
 import MusicToggleModal, { type MusicToggleModalType } from './MusicToggleModal'
 
 
-export default () => {
+export default ({ hideHeader = false, noBottomInset = false, disableAutoScroll = false, onContentSizeChange }: {
+  hideHeader?: boolean
+  noBottomInset?: boolean
+  disableAutoScroll?: boolean
+  onContentSizeChange?: (w: number, h: number) => void
+}) => {
   // const t = useI18n()
   const activeListRef = useRef<ActiveListType>(null)
   const listMusicSearchRef = useRef<ListMusicSearchType>(null)
@@ -122,7 +127,7 @@ export default () => {
   return (
     <View style={styles.container}>
       <View style={{ zIndex: 2 }}>
-        <ActiveList ref={activeListRef} onShowSearchBar={handleShowSearch} onScrollToTop={hancelScrollToTop} />
+        {hideHeader ? null : <ActiveList ref={activeListRef} onShowSearchBar={handleShowSearch} onScrollToTop={hancelScrollToTop} />}
         <MultipleModeBar
           ref={multipleModeBarRef}
           onSwitchMode={hancelSwitchSelectMode}
@@ -141,6 +146,9 @@ export default () => {
           onShowMenu={showMenu}
           onMuiltSelectMode={hancelMultiSelect}
           onSelectAll={isAll => multipleModeBarRef.current?.setIsSelectAll(isAll)}
+          noBottomInset={noBottomInset}
+          disableAutoScroll={disableAutoScroll}
+          onContentSizeChange={onContentSizeChange}
         />
         <ListMusicSearch
           ref={listMusicSearchRef}

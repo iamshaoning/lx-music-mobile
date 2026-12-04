@@ -12,7 +12,6 @@ import { setActiveList } from '@/core/list'
 import Text from '@/components/common/Text'
 import { LIST_IDS } from '@/config/constant'
 import Loading from '@/components/common/Loading'
-import { useSettingValue } from '@/store/setting/hook'
 
 export interface ActiveListProps {
   onShowSearchBar: () => void
@@ -26,7 +25,6 @@ export default forwardRef<ActiveListType, ActiveListProps>(({ onShowSearchBar, o
   const theme = useTheme()
   const currentListId = useActiveListId()
   const fetching = useListFetching(currentListId)
-  const langId = useSettingValue('common.langId')
   const currentListName = useMemo(() => {
     switch (currentListId) {
       case LIST_IDS.TEMP:
@@ -38,8 +36,7 @@ export default forwardRef<ActiveListType, ActiveListProps>(({ onShowSearchBar, o
       default:
         return listState.allList.find(l => l.id === currentListId)?.name ?? ''
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentListId, langId])
+  }, [currentListId])
   const [visibleBar, setVisibleBar] = useState(true)
 
   useImperativeHandle(ref, () => ({
@@ -59,12 +56,12 @@ export default forwardRef<ActiveListType, ActiveListProps>(({ onShowSearchBar, o
   }, [])
 
   return (
-    <TouchableOpacity onPress={showList} onLongPress={onScrollToTop} style={{ ...styles.currentList, opacity: visibleBar ? 1 : 0, borderBottomColor: theme['c-border-background'] }}>
-      <Icon style={styles.currentListIcon} color={theme['c-button-font']} name="chevron-right" size={12} />
-      { fetching ? <Loading color={theme['c-button-font']} style={styles.loading} /> : null }
-      <Text style={styles.currentListText} numberOfLines={1} color={theme['c-button-font']}>{currentListName}</Text>
-      <TouchableOpacity style={styles.currentListBtns} onPress={onShowSearchBar}>
-        <Icon color={theme['c-button-font']} name="search-2" />
+    <TouchableOpacity onPress={showList} onLongPress={onScrollToTop} style={{ ...styles.currentList, opacity: visibleBar ? 1 : 0, borderBottomColor: theme['c-separator'] }}>
+      { fetching ? <Loading color={theme['c-text-tertiary']} style={styles.loading} /> : null }
+      <Text style={styles.currentListText} numberOfLines={1} color={theme['c-font']} size={15}>{currentListName}</Text>
+      <Icon style={styles.currentListIcon} color={theme['c-text-tertiary']} name="chevron-right" size={13} />
+      <TouchableOpacity style={styles.currentListBtns} onPress={onShowSearchBar} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+        <Icon color={theme['c-text-secondary']} name="search-2" size={17} />
       </TouchableOpacity>
     </TouchableOpacity>
   )
@@ -74,31 +71,33 @@ export default forwardRef<ActiveListType, ActiveListProps>(({ onShowSearchBar, o
 const styles = createStyle({
   currentList: {
     flexDirection: 'row',
-    paddingRight: 2,
-    height: 36,
+    paddingLeft: 16,
+    paddingRight: 8,
+    height: 48,
     alignItems: 'center',
     borderBottomWidth: BorderWidths.normal,
     // backgroundColor: 'rgba(0,0,0,0.2)',
   },
   currentListIcon: {
-    paddingLeft: 15,
-    paddingRight: 10,
+    paddingLeft: 4,
+    paddingRight: 4,
     // paddingTop: 10,
     // paddingBottom: 0,
   },
   currentListText: {
     flex: 1,
+    fontWeight: '600',
     // minWidth: 70,
     // paddingLeft: 10,
-    paddingRight: 10,
+    paddingRight: 8,
     // paddingTop: 10,
     // paddingBottom: 10,
   },
   loading: {
-    marginRight: 5,
+    marginRight: 8,
   },
   currentListBtns: {
-    width: 46,
+    width: 40,
     justifyContent: 'center',
     alignItems: 'center',
     height: '100%',

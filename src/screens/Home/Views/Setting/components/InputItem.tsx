@@ -78,19 +78,20 @@ export default memo(({ value, label, onChanged, ...props }: InputItemProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    paddingLeft: 25,
-    marginBottom: 15,
+    paddingLeft: 16,
+    paddingRight: 16,
+    marginBottom: 12,
   },
   label: {
     marginBottom: 2,
   },
   input: {
     backgroundColor: 'rgba(0,0,0,0.2)',
-    flexGrow: 1,
-    flexShrink: 1,
+    width: '33%',
+    flexGrow: 0,
+    flexShrink: 0,
     borderRadius: 4,
     // paddingTop: 3,
     // paddingBottom: 3,
-    maxWidth: 300,
   },
 })

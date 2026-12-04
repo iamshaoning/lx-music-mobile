@@ -32,7 +32,7 @@ export default memo(() => {
   const t = useI18n()
 
   return (
-    <SubTitle title={t('setting_list_add_music_location_type')}>
+    <SubTitle title={t('setting_list_add_music_location_type')} divider={false}>
       <View style={styles.list}>
         <Item id="top" name={t('setting_list_add_music_location_type_top')} />
         <Item id="bottom" name={t('setting_list_add_music_location_type_bottom')} />

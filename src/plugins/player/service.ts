@@ -23,6 +23,14 @@ const handleExitApp = async(reason: string) => {
   exitApp(reason)
 }
 
+// 相对当前位置快进/快退（单位：秒）
+const handleJumpSeek = async(interval: number) => {
+  const position = await TrackPlayer.getPosition()
+  const newPosition = Math.max(0, position + interval)
+  await TrackPlayer.seekTo(newPosition)
+  global.app_event.setProgress(newPosition)
+}
+
 
 const registerPlaybackService = async() => {
   if (isInitialized) return
@@ -51,6 +59,15 @@ const registerPlaybackService = async() => {
   TrackPlayer.addEventListener(TPEvent.RemoteStop, () => {
     // console.log('remote-stop')
     void handleExitApp('Remote Stop')
+  })
+
+  // 通知栏/蓝牙的快退、快进按钮
+  TrackPlayer.addEventListener(TPEvent.RemoteJumpForward, ({ interval }: { interval?: number }) => {
+    void handleJumpSeek(interval ?? 15)
+  })
+
+  TrackPlayer.addEventListener(TPEvent.RemoteJumpBackward, ({ interval }: { interval?: number }) => {
+    void handleJumpSeek(-(interval ?? 15))
   })
 
   // TrackPlayer.addEventListener(TPEvent.RemoteDuck, async({ permanent, paused, ducking }) => {

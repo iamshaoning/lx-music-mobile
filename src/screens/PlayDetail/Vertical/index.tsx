@@ -10,6 +10,7 @@ import Pic from './Pic'
 import Lyric from './Lyric'
 import { screenkeepAwake, screenUnkeepAwake } from '@/utils/nativeModules/utils'
 import commonState, { type InitState as CommonState } from '@/store/common/state'
+import { useTheme } from '@/store/theme/hook'
 import { createStyle } from '@/utils/tools'
 // import { useTheme } from '@/store/theme/hook'
 
@@ -29,7 +30,7 @@ const LyricPage = ({ activeIndex }: { activeIndex: number }) => {
 
 // global.iskeep = false
 export default memo(({ componentId }: { componentId: string }) => {
-  // const theme = useTheme()
+  const theme = useTheme()
   const [pageIndex, setPageIndex] = useState(0)
   const showLyricRef = useRef(false)
 
@@ -71,7 +72,7 @@ export default memo(({ componentId }: { componentId: string }) => {
   }, [])
 
   return (
-    <>
+    <View style={{ flex: 1, backgroundColor: theme['c-main-background'] }}>
       <Header />
       <View style={styles.container}>
         <PagerView
@@ -92,7 +93,7 @@ export default memo(({ componentId }: { componentId: string }) => {
         </View> */}
         <Player />
       </View>
-    </>
+    </View>
   )
 })
 

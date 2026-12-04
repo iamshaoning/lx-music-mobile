@@ -7,6 +7,7 @@ import playerState from '@/store/player/state'
 import { getListPosition, getListPrevSelectId, saveListPosition } from '@/utils/data'
 // import { useMusicList } from '@/store/list/hook'
 import { getListMusics, setActiveList } from '@/core/list'
+import { LIST_BOTTOM_INSET } from '@/config/constant'
 import ListItem, { ITEM_HEIGHT } from './ListItem'
 import { createStyle, getRowInfo } from '@/utils/tools'
 import { usePlayInfo, usePlayMusicInfo } from '@/store/player/hook'
@@ -30,6 +31,13 @@ export interface ListType {
   scrollToInfo: (info: LX.Music.MusicInfo) => void
   scrollToTop: () => void
 }
+interface ExtraListProps {
+  // 是否去掉列表底部的播放栏避让（用于嵌套在页面内的折叠列表）
+  noBottomInset?: boolean
+  onContentSizeChange?: FlatListType['onContentSizeChange']
+  // 打开列表时是否禁止自动滚动到当前播放歌曲（折叠列表展开时保持顶部）
+  disableAutoScroll?: boolean
+}
 
 const usePlayIndex = () => {
   const activeListId = useActiveListId()
@@ -44,7 +52,14 @@ const usePlayIndex = () => {
 }
 
 
-const List = forwardRef<ListType, ListProps>(({ onShowMenu, onMuiltSelectMode, onSelectAll }, ref) => {
+const List = forwardRef<ListType, ListProps & ExtraListProps>(({
+  onShowMenu,
+  onMuiltSelectMode,
+  onSelectAll,
+  noBottomInset = false,
+  onContentSizeChange,
+  disableAutoScroll = false,
+}, ref) => {
   // const t = useI18n()
   const flatListRef = useRef<FlatList>(null)
   const [currentList, setList] = useState<LX.List.ListMusics>([])
@@ -116,6 +131,11 @@ const List = forwardRef<ListType, ListProps>(({ onShowMenu, onMuiltSelectMode, o
           requestAnimationFrame(() => {
             isUpdateingList = false
             listFirstScrollRef.current = true
+            if (disableAutoScroll) {
+              // 折叠列表展开时保持从顶部开始展示
+              flatListRef.current?.scrollToOffset({ offset: 0, animated: false })
+              return
+            }
             if (waitJumpListPositionRef.current) {
               waitJumpListPositionRef.current = false
               if (playerState.playMusicInfo.listId == id && playerState.playInfo.playIndex > -1) {
@@ -273,6 +293,11 @@ const List = forwardRef<ListType, ListProps>(({ onShowMenu, onMuiltSelectMode, o
       ref={flatListRef}
       onScroll={handleScroll}
       style={styles.list}
+      nestedScrollEnabled
+      showsVerticalScrollIndicator={false}
+      persistentScrollbar={false}
+      contentContainerStyle={noBottomInset ? undefined : { paddingBottom: LIST_BOTTOM_INSET }}
+      onContentSizeChange={onContentSizeChange}
       data={currentList}
       maxToRenderPerBatch={4}
       numColumns={rowInfo.current.rowNum}
