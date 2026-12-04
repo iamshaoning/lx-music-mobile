@@ -1,0 +1,2 @@
+# patch-package 补丁文件必须保持 LF 换行，否则重装依赖时补丁无法应用
+patches/*.patch text eol=lf
