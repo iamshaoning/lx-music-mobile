@@ -1,0 +1,26 @@
+diff --git a/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java b/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
+index e185728..c3120d9 100644
+--- a/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
++++ b/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
+@@ -291,8 +291,9 @@ public class MetadataManager {
+ 
+         // Adds the media buttons to the notification
+ 
+-        addAction(previousAction, PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS, compact);
++        // 按钮顺序调整为：快退、上一曲、播放/暂停、下一曲、快进，与常见音乐应用的五键布局一致
+         addAction(rewindAction, PlaybackStateCompat.ACTION_REWIND, compact);
++        addAction(previousAction, PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS, compact);
+ 
+         if(playing) {
+             addAction(pauseAction, PlaybackStateCompat.ACTION_PAUSE, compact);
+@@ -300,9 +301,9 @@ public class MetadataManager {
+             addAction(playAction, PlaybackStateCompat.ACTION_PLAY, compact);
+         }
+ 
++        addAction(nextAction, PlaybackStateCompat.ACTION_SKIP_TO_NEXT, compact);
+         addAction(stopAction, PlaybackStateCompat.ACTION_STOP, compact);
+         addAction(forwardAction, PlaybackStateCompat.ACTION_FAST_FORWARD, compact);
+-        addAction(nextAction, PlaybackStateCompat.ACTION_SKIP_TO_NEXT, compact);
+ 
+         // Prevent the media style from being used in older Huawei devices that don't support custom styles
+         if(!Build.MANUFACTURER.toLowerCase().contains("huawei") || Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

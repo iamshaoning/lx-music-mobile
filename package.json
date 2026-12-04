@@ -19,7 +19,8 @@
     "pack:android": "cd android && gradlew.bat assembleRelease",
     "clear": "cd android && gradlew.bat clean",
     "clear:full": "git clean -fdx -e android/keystore.properties -e android/app/*.keystore",
-    "publish": "node publish"
+    "publish": "node publish",
+    "postinstall": "patch-package"
   },
   "engines": {
     "node": ">= 18",
@@ -87,6 +88,7 @@
     "eslint-config-standard-with-typescript": "^43.0.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "patch-package": "^8.0.1",
     "typescript": "^5.9.3"
   },
   "overrides": {
