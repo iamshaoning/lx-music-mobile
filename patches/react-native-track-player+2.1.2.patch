@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java b/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
-index e185728..c3120d9 100644
+index e185728..bcc494b 100644
 --- a/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
 +++ b/node_modules/react-native-track-player/android/src/main/java/com/guichaguri/trackplayer/service/metadata/MetadataManager.java
 @@ -291,8 +291,9 @@ public class MetadataManager {
@@ -13,14 +13,14 @@ index e185728..c3120d9 100644
  
          if(playing) {
              addAction(pauseAction, PlaybackStateCompat.ACTION_PAUSE, compact);
-@@ -300,9 +301,9 @@ public class MetadataManager {
+@@ -300,9 +301,8 @@ public class MetadataManager {
              addAction(playAction, PlaybackStateCompat.ACTION_PLAY, compact);
          }
  
-+        addAction(nextAction, PlaybackStateCompat.ACTION_SKIP_TO_NEXT, compact);
-         addAction(stopAction, PlaybackStateCompat.ACTION_STOP, compact);
-         addAction(forwardAction, PlaybackStateCompat.ACTION_FAST_FORWARD, compact);
--        addAction(nextAction, PlaybackStateCompat.ACTION_SKIP_TO_NEXT, compact);
+-        addAction(stopAction, PlaybackStateCompat.ACTION_STOP, compact);
+-        addAction(forwardAction, PlaybackStateCompat.ACTION_FAST_FORWARD, compact);
+         addAction(nextAction, PlaybackStateCompat.ACTION_SKIP_TO_NEXT, compact);
++        addAction(forwardAction, PlaybackStateCompat.ACTION_FAST_FORWARD, compact);
  
          // Prevent the media style from being used in older Huawei devices that don't support custom styles
          if(!Build.MANUFACTURER.toLowerCase().contains("huawei") || Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
